@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maxaeo-cn"
+version = "0.1.0"
+description = "MaxAEO 开放 API 国内版：用代码拿豆包、DeepSeek、腾讯元宝、Kimi、千问等 AI 网页端的真实回答、引用来源和搜索词，做品牌 GEO 监测。"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "MaxAEO", email = "support@maxaeo.ai" }]
+keywords = ["geo", "aeo", "生成式引擎优化", "geo监测", "ai搜索", "豆包", "doubao", "deepseek", "元宝", "yuanbao", "kimi", "千问", "qwen", "品牌监测", "mcp"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Natural Language :: Chinese (Simplified)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = ["maxaeo>=0.1.1"]
+
+[project.urls]
+Homepage = "https://maxaeo.cn/ai-visibility-api/?utm_source=pypi&utm_medium=sdk-cn"
+Documentation = "https://maxaeo.cn/docs/developers/?utm_source=pypi&utm_medium=sdk-cn"
+Pricing = "https://maxaeo.cn/developers/pricing?utm_source=pypi&utm_medium=sdk-cn"
+Repository = "https://github.com/maxaeo/maxaeo-cn"
+
+[project.scripts]
+maxaeo-cn = "maxaeo_cn.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maxaeo_cn"]

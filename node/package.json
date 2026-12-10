@@ -1,0 +1,36 @@
+{
+  "name": "maxaeo-cn",
+  "version": "0.1.0",
+  "description": "MaxAEO 开放 API 国内版：用代码拿豆包、DeepSeek、腾讯元宝、Kimi、千问等 AI 网页端的真实回答、引用来源和搜索词，做品牌 GEO 监测。",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "maxaeo-cn": "cli.js"
+  },
+  "files": ["index.js", "index.d.ts", "cli.js", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "maxaeo": "^0.1.1"
+  },
+  "keywords": ["geo", "aeo", "生成式引擎优化", "geo监测", "ai搜索", "豆包", "doubao", "deepseek", "元宝", "yuanbao", "kimi", "千问", "qwen", "品牌监测", "mcp"],
+  "homepage": "https://maxaeo.cn/ai-visibility-api/?utm_source=npm&utm_medium=sdk-cn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxaeo/maxaeo-cn.git",
+    "directory": "node"
+  },
+  "author": "MaxAEO <support@maxaeo.ai>",
+  "license": "MIT"
+}
