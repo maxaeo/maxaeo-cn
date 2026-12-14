@@ -18,7 +18,7 @@ from maxaeo import (  # noqa: F401
     mentions,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 SIGNUP = "新账号送 100 点：https://maxaeo.cn/developers/?utm_source=pypi&utm_medium=sdk-cn"
 

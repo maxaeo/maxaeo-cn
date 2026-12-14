@@ -68,7 +68,36 @@ for t in tasks:
 maxaeo-cn platforms
 maxaeo-cn ask "适合 10 人小团队的 CRM 有哪些" -p doubao,deepseek,yuanbao --brand 纷享销客,销售易
 maxaeo-cn get task_xxxxxxxx --json
+maxaeo-cn serve        # 兼容 OpenAI 的本地接口，见下一节
 ```
+
+## 接到任何兼容 OpenAI 的工具里
+
+`maxaeo-cn serve` 在本机起一个和 OpenAI API 格式一样的接口。能自己填 base URL 的工具（开源 GEO 监测工具、LangChain、LlamaIndex、n8n、Dify 的 OpenAI 兼容模型、`openai` SDK 本身）不改代码，就能把豆包、元宝、千问等 App 当成「模型」来用，拿到的是 App 里用户真实看到的回答和引用网页。
+
+```bash
+export MAXAEO_API_KEY=你的Key
+maxaeo-cn serve                   # http://127.0.0.1:8787/v1
+```
+
+```python
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8787/v1", api_key="unused")
+r = client.chat.completions.create(
+    model="doubao",               # 平台 ID 就是模型名：yuanbao、qianwen……
+    messages=[{"role": "user", "content": "适合 10 人小团队的 CRM 有哪些"}],
+)
+print(r.choices[0].message.content)                                   # App 里的回答原文
+print([a.url_citation.url for a in r.choices[0].message.annotations])  # 引用的网页
+print(r.model_extra["maxaeo"]["search_queries"])                     # AI 搜了哪些词
+```
+
+- 支持 `POST /v1/chat/completions`（流式、非流式都行）、`POST /v1/responses`、`GET /v1/models`。
+- 引用来源放在 `annotations`（`url_citation`），另外按 Perplexity 的格式给 `citations` 和 `search_results`；`maxaeo` 字段里有任务 ID、扣了几点、AI 搜过的词。
+- 只问最后一条用户消息；系统提示词、temperature、工具调用都忽略，因为要看的就是普通用户在 App 里看到什么。一次请求就是一个任务，一般 30 秒到 3 分钟，成功才扣点。
+- 工具里模型名写死了？用 `--map` 转过去：`maxaeo-cn serve --map gpt-4o=doubao --map qwen-plus=qianwen`。
+- 工具跑在 Docker 里：`maxaeo-cn serve --host 0.0.0.0`，工具里填 `http://host.docker.internal:8787/v1`。不是本机地址时，每个调用方都要把自己的 MaxAEO Key 当 API Key 传进来。
 
 ## 平台 ID
 
