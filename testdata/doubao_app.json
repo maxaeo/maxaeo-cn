@@ -1,0 +1,93 @@
+{
+  "thinking": false,
+  "task_id": "task_3fbec5c5-98c5-4a1a-b9fd-1f5de245bd4c",
+  "platform": "doubao_app",
+  "query": "300元以内的机械键盘推荐",
+  "status": "succeeded",
+  "answer": "300 元以内优先看这 4 款，覆盖「极致性价比、电竞、无线客制、办公」不同需求，都带退货包邮券，不合适退换可以减免运费。\n\n### 狼途 LT84（约 94 元｜入门性价比首选）\n- 84 配列，有线版，全键轴座热插拔，红轴/青轴/海空轴 Pro 可选，支持自己换轴、换键帽\n- 销量很高，适合预算紧、想体验客制化手感，学生党、日常打字办公都合适\n- 缺点：基础有线，没有无线；灯光和质感是百元档水平\n\n[](@replace=doubao_app_1)\n\n### 迈从 Ace68 V2（约 174 元｜电竞游戏向）\n- 68 配列有线磁轴，0.08ms 低延迟，支持 RT 调节、SOCD，主打 FPS 竞技\n- 官方旗舰店，2 年质保、90 天只换不修，销量很大，评价里打游戏手感、回弹反馈不错\n- 适合追求游戏响应速度；如果大量打字办公，磁轴手感不一定是最舒服的\n\n[](@replace=doubao_app_2)\n\n### 瓦尔基里 VK87 V2（约 252 元｜无线客制化均衡款）\n- 87 配列三模（有线 + 2.4G + 蓝牙），全键热插拔、双 8K 高回报率、0.1ms 延迟，12000mAh 大电池，带 TFT 彩屏 + 音量旋钮\n- 颜值和可玩性强，游戏、办公都能兼顾，适合想要无线 + 自定义客制化的\n- 注意：部分高配版本会超过 300，下单前确认规格价格\n\n[](@replace=doubao_app_3)\n\n### 狼蛛 FIRE-75（约 260 元｜75 配列铝壳质感）\n- 75 配列，全铝合金机身，三模连接，支持热插拔，RGB 灯效，客制化定位\n- 体积紧凑，保留常用功能键，桌面简洁，手感扎实，适合喜欢 75 配列、看重外壳质感的\n- 价格随版本浮动，260 元档可控制在预算内\n\n[](@replace=doubao_app_4)\n\n简单帮你缩一下：\n- 预算最低、随便用：狼途 LT84\n- 主打打游戏：迈从 Ace68 V2\n- 想要无线 + 客制化可玩性：瓦尔基里 VK87 V2\n- 想要紧凑好看、金属质感：狼蛛 FIRE-75\n\n你主要是打游戏还是打字办公？想要有线还是无线？我帮你再精准挑一款。",
+  "share_link": "https://www.doubao.com/thread/example",
+  "error_code": "",
+  "error_message": "",
+  "started_at": 1797406232,
+  "finished_at": 1797406290,
+  "created_at": 1797406172,
+  "updated_at": 1797406292,
+  "monitor_date": "2026-12-16",
+  "priority": 2,
+  "country": "",
+  "credits": 12,
+  "raw_result": {
+    "taskId": "task_3fbec5c5-98c5-4a1a-b9fd-1f5de245bd4c",
+    "platform": "doubao_app",
+    "monitorDate": "2026-12-16",
+    "query": "300元以内的机械键盘推荐",
+    "success": true,
+    "rawContent": "300 元以内优先看这 4 款，覆盖「极致性价比、电竞、无线客制、办公」不同需求，都带退货包邮券，不合适退换可以减免运费。\n\n### 狼途 LT84（约 94 元｜入门性价比首选）\n- 84 配列，有线版，全键轴座热插拔，红轴/青轴/海空轴 Pro 可选，支持自己换轴、换键帽\n- 销量很高，适合预算紧、想体验客制化手感，学生党、日常打字办公都合适\n- 缺点：基础有线，没有无线；灯光和质感是百元档水平\n\n[](@replace=doubao_app_1)\n\n### 迈从 Ace68 V2（约 174 元｜电竞游戏向）\n- 68 配列有线磁轴，0.08ms 低延迟，支持 RT 调节、SOCD，主打 FPS 竞技\n- 官方旗舰店，2 年质保、90 天只换不修，销量很大，评价里打游戏手感、回弹反馈不错\n- 适合追求游戏响应速度；如果大量打字办公，磁轴手感不一定是最舒服的\n\n[](@replace=doubao_app_2)\n\n### 瓦尔基里 VK87 V2（约 252 元｜无线客制化均衡款）\n- 87 配列三模（有线 + 2.4G + 蓝牙），全键热插拔、双 8K 高回报率、0.1ms 延迟，12000mAh 大电池，带 TFT 彩屏 + 音量旋钮\n- 颜值和可玩性强，游戏、办公都能兼顾，适合想要无线 + 自定义客制化的\n- 注意：部分高配版本会超过 300，下单前确认规格价格\n\n[](@replace=doubao_app_3)\n\n### 狼蛛 FIRE-75（约 260 元｜75 配列铝壳质感）\n- 75 配列，全铝合金机身，三模连接，支持热插拔，RGB 灯效，客制化定位\n- 体积紧凑，保留常用功能键，桌面简洁，手感扎实，适合喜欢 75 配列、看重外壳质感的\n- 价格随版本浮动，260 元档可控制在预算内\n\n[](@replace=doubao_app_4)\n\n简单帮你缩一下：\n- 预算最低、随便用：狼途 LT84\n- 主打打游戏：迈从 Ace68 V2\n- 想要无线 + 客制化可玩性：瓦尔基里 VK87 V2\n- 想要紧凑好看、金属质感：狼蛛 FIRE-75\n\n你主要是打游戏还是打字办公？想要有线还是无线？我帮你再精准挑一款。",
+    "shareLink": "https://www.doubao.com/thread/example",
+    "elapsedMs": "66168",
+    "completedAt": "2026-12-16T07:31:30.541Z",
+    "priority": 2,
+    "mediaCards": [
+      {
+        "type": "product",
+        "platformType": "external_product",
+        "anchor": "[](@replace=doubao_app_1)",
+        "items": [
+          {
+            "title": "狼途LT84",
+            "url": "https://haohuo.jinritemai.com/views/product/detail?id=3602523998149297660",
+            "imageUrl": "https://example.com/doubao_app-1.jpg",
+            "source": "狼途官方旗舰店",
+            "price": "94 券后价",
+            "description": "已售55万+ · 券·立减60元 · 豆包补贴·立减5元 · 退货包邮券 · 以旧换新 · 好评率94% · 好评4万+"
+          }
+        ]
+      },
+      {
+        "type": "product",
+        "platformType": "external_product",
+        "anchor": "[](@replace=doubao_app_2)",
+        "items": [
+          {
+            "title": "迈从Ace68 V2",
+            "url": "https://haohuo.jinritemai.com/views/product/detail?id=3714685006468219357",
+            "imageUrl": "https://example.com/doubao_app-2.jpg",
+            "source": "迈从官方旗舰店",
+            "price": "174.35 券后价",
+            "description": "已售100万+ · 券共减36元 · 退货包邮券 · 以旧换新 · 好评率98% · 好评8万+"
+          }
+        ]
+      },
+      {
+        "type": "product",
+        "platformType": "external_product",
+        "anchor": "[](@replace=doubao_app_3)",
+        "items": [
+          {
+            "title": "瓦尔基里VK87 V2",
+            "url": "https://haohuo.jinritemai.com/views/product/detail?id=3837259217908138434",
+            "imageUrl": "https://example.com/doubao_app-3.jpg",
+            "source": "瓦尔基里VALKYRIE东勤专卖店",
+            "price": "252.55 券后价",
+            "description": "已售800+ · 豆包补贴·立减5元 · 券·满300减40 · 退货包邮券 · 以旧换新"
+          }
+        ]
+      },
+      {
+        "type": "product",
+        "platformType": "external_product",
+        "anchor": "[](@replace=doubao_app_4)",
+        "items": [
+          {
+            "title": "狼蛛FIRE-75",
+            "url": "https://haohuo.jinritemai.com/views/product/detail?id=3859363872746111417",
+            "imageUrl": "https://example.com/doubao_app-4.jpg",
+            "source": "狼蛛数码配件旗舰店",
+            "price": "260 券后价",
+            "description": "已售100+ · 券·满300减40 · 券·满1500减180 · 以旧换新 · 运费险（理赔更多）"
+          }
+        ]
+      }
+    ]
+  }
+}

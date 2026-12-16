@@ -1,6 +1,6 @@
-# maxaeo-cn：豆包、DeepSeek、元宝等 AI 回答采集 API 的 Python 客户端
+# maxaeo-cn：豆包（网页 / App）、DeepSeek、元宝等 AI 回答采集 API 的 Python 客户端
 
-`maxaeo-cn` 是 [MaxAEO 开放 API](https://maxaeo.cn/ai-visibility-api/?utm_source=pypi&utm_medium=sdk-cn) 的国内版 Python 客户端。用代码向**豆包、DeepSeek、腾讯元宝、Kimi、千问、文心一言、智谱清言、讯飞星火、秘塔 AI 搜索、小红书点点**提问，拿回**网页端真实回答**的原文、引用来源、AI 搜了哪些词和分享链接（JSON）。
+`maxaeo-cn` 是 [MaxAEO 开放 API](https://maxaeo.cn/ai-visibility-api/?utm_source=pypi&utm_medium=sdk-cn) 的国内版 Python 客户端。用代码向**豆包（网页和 App）、DeepSeek、腾讯元宝、Kimi、千问、文心一言、智谱清言、讯飞星火、秘塔 AI 搜索、小红书点点**提问，拿回**网页端、App 里的真实回答**原文、引用来源、AI 搜了哪些词、分享链接，以及豆包 App 回答里的商品卡（JSON）。
 
 - **网页端真实采集，不是调官方模型 API**：返回的是用户在豆包、DeepSeek 网页里看到的回答和引用来源。官方模型 API 默认不联网搜索、不带引用来源，和用户在网页里实际看到的回答对不上。
 - **按次计费，没有订阅**：新账号送 **100 点**；¥100 = 1,000 点，豆包、DeepSeek、元宝每次 3 点。失败和取消的任务不扣点。
@@ -31,7 +31,7 @@ for s in client.sources(task, cited_only=True):
 
 print(client.search_queries(task))         # 豆包回答前搜了哪些词
 print(mentions(task, ["纷享销客", "销售易", "HubSpot"]))
-# {'纷享销客': {'mentioned': True, 'rank': 1, 'sources': [...]}, ...}
+# {'纷享销客': {'mentioned': True, 'rank': 1, 'sources': [...], 'cards': []}, ...}
 ```
 
 一次问多个平台、多个问题（一起提交、一起等结果）：
@@ -62,11 +62,29 @@ for t in tasks:
 
 报错分类型：`AuthenticationError`（1030，Key 不对）、`InsufficientCreditsError`（1023，点数不够，去 https://maxaeo.cn/developers/pricing 充值）、`RateLimitError`（1024/1025）、`PlatformUnavailableError`（1029）、`TaskNotFoundError`（1031），都继承 `MaxAEOError`，`.ret` 是错误码，`.message` 是中文说明。
 
+## 豆包 App：拿商品卡
+
+平台 ID `doubao_app` 是在手机上的豆包 App 里真实提问（P2 每次 12 点），回答里常带商品卡（价格、店铺、购买链接）等卡片。
+
+```python
+task = client.ask("doubao_app", "300元以内的机械键盘推荐")
+for p in client.products(task):
+    print(p["position"], p["title"], p["price"], p["shop"], p["url"])
+print(client.answer_text(task, cards="inline"))  # 卡片位写成「[商品：狼途LT84 ¥94 券后价]」
+```
+
+- `client.media_cards(task, type=None)`：回答里的全部卡片，`type` 可选 `product` / `video` / `image` / `ranking` / `other`。每张卡有 `anchor`（正文里的占位符原文，如 `[](@replace=doubao_app_1)`，表示卡片插在这）和 `items`（title、url、imageUrl、source、author、duration、price、rating、publishTime、description，有啥给啥）。
+- `client.products(task)`：商品卡拍平成列表，每项 `title`、`price`、`shop`（店铺名）、`url`、`image_url`、`description`、`anchor`、`position`。**`position` 是这张卡的占位符在正文里排第几个卡片位（从 1 起，所有类型的卡片一起数）**，正文里找不到占位符时为 `None`。
+- `client.answer_text(task, cards="strip")`：正文。`strip`（默认）去掉占位符；`keep` 原样；`inline` 换成可读文字（商品 `[商品：名称 ¥价格]`，其他 `[视频：标题]`、`[图片]` 等）。`task["answer"]` 仍是原文。
+- `mentions()` 会把商品卡标题和店铺名也算进去：多一个字段 `cards`（含这个名字的商品卡标题）；只出现在商品卡里的品牌也算「提到」，排名按卡片插在正文里的位置算。只想看正文传 `include_cards=False`，结果和以前一样。
+- 豆包 App 的回答可能没有引用来源（`sources()` 为空），这是正常的。`image_url` 可能带签名，过一段时间会失效，要长期留存请自己下载。
+
 ## 命令行
 
 ```bash
 maxaeo-cn platforms
 maxaeo-cn ask "适合 10 人小团队的 CRM 有哪些" -p doubao,deepseek,yuanbao --brand 纷享销客,销售易
+maxaeo-cn ask "300元以内的机械键盘推荐" -p doubao_app   # 会列出商品卡，正文里的卡片位写成可读文字
 maxaeo-cn get task_xxxxxxxx --json
 maxaeo-cn serve        # 兼容 OpenAI 的本地接口，见下一节
 ```
@@ -101,7 +119,7 @@ print(r.model_extra["maxaeo"]["search_queries"])                     # AI 搜了
 
 ## 平台 ID
 
-`doubao`（豆包）、`deepseek`、`yuanbao`（腾讯元宝）、`kimi`、`qianwen`（千问）、`wenxin`（文心一言）、`zhipu`（智谱清言）、`xunfei`（讯飞星火）、`metaso`（秘塔 AI 搜索）、`xiaohongshu`（小红书点点）。海外平台（`chatgpt`、`perplexity`、`gemini`、`google-ai-mode` 等）同一个 Key 也能用。实时列表和单价用 `client.platforms()` 查。
+`doubao`（豆包网页）、`doubao_app`（豆包 App，带商品卡，P2 每次 12 点）、`deepseek`、`yuanbao`（腾讯元宝）、`kimi`、`qianwen`（千问）、`wenxin`（文心一言）、`zhipu`（智谱清言）、`xunfei`（讯飞星火）、`metaso`（秘塔 AI 搜索）、`xiaohongshu`（小红书点点）。海外平台（`chatgpt`、`perplexity`、`gemini`、`google-ai-mode` 等）同一个 Key 也能用。实时列表和单价用 `client.platforms()` 查。
 
 ## 链接
 

@@ -22,7 +22,8 @@ class CnTest(unittest.TestCase):
         self.assertIn("缺少 API Key", cm.exception.message)
 
     def test_reexports(self):
-        self.assertIs(maxaeo_cn.mentions, __import__("maxaeo").mentions)
+        self.assertIs(maxaeo_cn.MaxAEOError, __import__("maxaeo").MaxAEOError)
+        self.assertTrue(callable(maxaeo_cn.mentions))  # 国内包自己的 mentions，多算商品卡
 
 
 if __name__ == "__main__":
