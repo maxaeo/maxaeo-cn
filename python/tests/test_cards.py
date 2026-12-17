@@ -154,6 +154,17 @@ class CliTest(unittest.TestCase):
         out = self.run_get(WEB)
         self.assertIn("其他卡片：视频 1 张", out)
 
+    def test_serve_answer_is_readable(self):
+        from maxaeo import openai_server
+        core = openai_server.Gateway.ask
+        self.addCleanup(setattr, openai_server.Gateway, "ask", core)
+        with mock.patch.dict(openai_server.__dict__, {"_core_ask": lambda self, c, p, q: APP}):
+            maxaeo_cn.cli._readable_gateway(maxaeo_cn)
+            task = openai_server.Gateway.ask(None, None, "doubao_app", "q")
+        body = openai_server.chat_completion(task, "doubao_app", "q")["choices"][0]["message"]["content"]
+        self.assertIn("[商品：迈从Ace68 V2 ¥174.35 券后价]", body)
+        self.assertNotIn("@replace", body)
+
 
 if __name__ == "__main__":
     unittest.main()

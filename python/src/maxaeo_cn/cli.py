@@ -51,6 +51,18 @@ def _with_cards(print_task, pkg):
     return _print_task
 
 
+def _readable_gateway(pkg):
+    """serve：把正文里的卡片占位符换成「[商品：名称 ¥价格]」，接进来的工具才读得到商品名。"""
+    from maxaeo import openai_server
+    core_ask = openai_server.__dict__.setdefault("_core_ask", openai_server.Gateway.ask)
+
+    def ask(self, client, platform, prompt):
+        task = core_ask(self, client, platform, prompt)
+        return dict(task, answer=pkg.MaxAEO.answer_text(task, cards="inline"))
+
+    openai_server.Gateway.ask = ask
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if not argv or argv[0] in ("-h", "--help"):
@@ -64,6 +76,7 @@ def main(argv=None):
     if hasattr(cli, "_print_task"):
         core_print = cli.__dict__.setdefault("_core_print_task", cli._print_task)  # 多次调用 main 也只包一层
         cli._print_task = _with_cards(core_print, pkg)
+    _readable_gateway(pkg)
     return cli.main(argv)
 
 
