@@ -64,7 +64,7 @@ for t in tasks:
 
 ## 豆包 App：拿商品卡
 
-平台 ID `doubao_app` 是在手机上的豆包 App 里真实提问（P2 每次 12 点），回答里常带商品卡（价格、店铺、购买链接）等卡片。
+平台 ID `doubao_app` 是在手机上的豆包 App 里真实提问（P2 每次 5 点），回答里常带商品卡（价格、店铺、购买链接）等卡片。
 
 ```python
 task = client.ask("doubao_app", "300元以内的机械键盘推荐")
@@ -119,7 +119,7 @@ print(r.model_extra["maxaeo"]["search_queries"])                     # AI 搜了
 
 ## 平台 ID
 
-`doubao`（豆包网页）、`doubao_app`（豆包 App，带商品卡，P2 每次 12 点）、`deepseek`、`yuanbao`（腾讯元宝）、`kimi`、`qianwen`（千问）、`wenxin`（文心一言）、`zhipu`（智谱清言）、`xunfei`（讯飞星火）、`metaso`（秘塔 AI 搜索）、`xiaohongshu`（小红书点点）。海外平台（`chatgpt`、`perplexity`、`gemini`、`google-ai-mode` 等）同一个 Key 也能用。实时列表和单价用 `client.platforms()` 查。
+`doubao`（豆包网页）、`doubao_app`（豆包 App，带商品卡，P2 每次 5 点）、`deepseek`、`yuanbao`（腾讯元宝）、`kimi`、`qianwen`（千问）、`wenxin`（文心一言）、`zhipu`（智谱清言）、`xunfei`（讯飞星火）、`metaso`（秘塔 AI 搜索）、`xiaohongshu`（小红书点点）。海外平台（`chatgpt`、`perplexity`、`gemini`、`google-ai-mode` 等）同一个 Key 也能用。实时列表和单价用 `client.platforms()` 查。
 
 ## 链接
 

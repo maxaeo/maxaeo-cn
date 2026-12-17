@@ -4,6 +4,23 @@ import os
 import sys
 from collections import Counter
 
+HELP = """maxaeo-cn：用 API 拿豆包、豆包 App、元宝、千问等平台的真实回答和引用来源
+
+用法：
+  maxaeo-cn platforms                          看可用平台、单价和成功率
+  maxaeo-cn ask "问题" -p doubao,doubao_app     问一题，可同时问多个平台
+  maxaeo-cn get <task_id>                      按任务号取结果（不再扣点）
+  maxaeo-cn serve                              在本机起兼容 OpenAI 的接口
+
+ask 常用参数：
+  -p, --platforms   平台 ID，逗号分隔（不写默认 chatgpt）
+  --brand           品牌名，逗号分隔，检查回答里有没有提到
+  --p1              优先队列（点数是标准档的 2 倍）
+  --no-answer       不打印回答正文
+
+先设环境变量 MAXAEO_API_KEY，Key 在 https://maxaeo.cn/developers 创建。
+"""
+
 
 def _with_cards(print_task, pkg):
     """在核心包的输出后面加上卡片（豆包 App 的商品卡等），正文里的卡片占位符换成可读文字。"""
@@ -35,6 +52,10 @@ def _with_cards(print_task, pkg):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if not argv or argv[0] in ("-h", "--help"):
+        print(HELP)
+        return 0
     os.environ.setdefault("MAXAEO_REGION", "cn")
     from maxaeo import cli
     import maxaeo_cn as pkg

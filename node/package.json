@@ -1,6 +1,6 @@
 {
   "name": "maxaeo-cn",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MaxAEO 开放 API 国内版：用代码拿豆包（网页 / App）、DeepSeek、腾讯元宝、Kimi、千问等 AI 的真实回答、引用来源、搜索词和豆包 App 商品卡，做品牌 GEO 监测。",
   "type": "module",
   "main": "./index.js",

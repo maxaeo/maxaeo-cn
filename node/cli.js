@@ -6,6 +6,22 @@ import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { MaxAEO, MaxAEOError, APIConnectionError, mentions, formatPrice, SIGNUP } from "./index.js";
 
+const HELP = `maxaeo-cn：用 API 拿豆包、豆包 App、元宝、千问等平台的真实回答和引用来源
+
+用法：
+  maxaeo-cn platforms                          看可用平台、单价和成功率
+  maxaeo-cn ask "问题" -p doubao,doubao_app     问一题，可同时问多个平台
+  maxaeo-cn get <task_id>                      按任务号取结果（不再扣点）
+
+ask 常用参数：
+  -p, --platforms   平台 ID，逗号分隔（不写默认 chatgpt）
+  --brand           品牌名，逗号分隔，检查回答里有没有提到
+  --p1              优先队列（点数是标准档的 2 倍）
+  --no-answer       不打印回答正文
+
+先设环境变量 MAXAEO_API_KEY，Key 在 https://maxaeo.cn/developers 创建。
+`;
+
 const TERMINAL = ["succeeded", "failed", "canceled"];
 const LABELS = { video: "视频", image: "图片", ranking: "榜单", other: "其他" };
 
@@ -37,6 +53,10 @@ export function printTask(t, brands, showAnswer = true, log = console.log) {
 }
 
 async function main(argv) {
+  if (!argv.length || ["-h", "--help"].includes(argv[0])) {
+    console.log(HELP);
+    return 0;
+  }
   const { values: o, positionals: pos } = parseArgs({
     args: argv,
     allowPositionals: true,
