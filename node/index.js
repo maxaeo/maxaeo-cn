@@ -4,7 +4,7 @@
 import { MaxAEO as Core, AuthenticationError, mentions as coreMentions } from "maxaeo";
 export * from "maxaeo";
 
-export const VERSION_CN = "0.2.1";
+export const VERSION_CN = "0.2.2";
 export const SIGNUP = "新账号送 100 点：https://maxaeo.cn/developers/?utm_source=npm&utm_medium=sdk-cn";
 
 // 卡片在正文里的占位符，如 [](@replace=doubao_app_1)

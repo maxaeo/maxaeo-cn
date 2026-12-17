@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "maxaeo-cn"
-version = "0.3.2"
-description = "MaxAEO 开放 API 国内版：用代码拿豆包（网页 / App）、DeepSeek、腾讯元宝、Kimi、千问等 AI 的真实回答、引用来源、搜索词和豆包 App 商品卡，做品牌 GEO 监测。"
+version = "0.3.3"
+description = "MaxAEO 开放 API 国内版：用代码拿豆包、腾讯元宝、千问（网页 / App）、DeepSeek、Kimi 等 AI 的真实回答、引用来源、搜索词和 App 商品卡，做品牌 GEO 监测。"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
 authors = [{ name = "MaxAEO", email = "support@maxaeo.ai" }]
-keywords = ["geo", "aeo", "生成式引擎优化", "geo监测", "ai搜索", "豆包", "doubao", "豆包App", "doubao_app", "商品卡", "deepseek", "元宝", "yuanbao", "kimi", "千问", "qwen", "品牌监测", "mcp"]
+keywords = ["geo", "aeo", "生成式引擎优化", "geo监测", "ai搜索", "豆包", "doubao", "豆包App", "doubao_app", "元宝App", "yuanbao_app", "千问App", "qianwen_app", "商品卡", "deepseek", "元宝", "yuanbao", "kimi", "千问", "qwen", "品牌监测", "mcp"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",

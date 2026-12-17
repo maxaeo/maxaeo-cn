@@ -4,7 +4,7 @@ import os
 import sys
 from collections import Counter
 
-HELP = """maxaeo-cn：用 API 拿豆包、豆包 App、元宝、千问等平台的真实回答和引用来源
+HELP = """maxaeo-cn：用 API 拿豆包、元宝、千问（网页和 App）等平台的真实回答和引用来源
 
 用法：
   maxaeo-cn platforms                          看可用平台、单价和成功率

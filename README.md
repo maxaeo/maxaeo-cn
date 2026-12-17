@@ -1,6 +1,6 @@
 # maxaeo-cn
 
-MaxAEO 开放 API 国内版客户端：用代码拿豆包（网页 / App）、DeepSeek、腾讯元宝、Kimi、千问等 AI 的真实回答、引用来源和搜索词，豆包 App 回答里的商品卡也能拿（平台 ID `doubao_app`）。
+MaxAEO 开放 API 国内版客户端：用代码拿豆包、腾讯元宝、千问（网页 / App）、DeepSeek、Kimi 等 AI 的真实回答、引用来源和搜索词，App 回答里的商品卡也能拿（平台 ID `doubao_app`、`yuanbao_app`、`qianwen_app`）。
 
 更新记录见 [CHANGELOG.md](CHANGELOG.md)。
 

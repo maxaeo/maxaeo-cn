@@ -1,6 +1,6 @@
 # maxaeo-cn：豆包（网页 / App）、DeepSeek、元宝等 AI 回答采集 API 的 Node.js 客户端
 
-`maxaeo-cn` 是 [MaxAEO 开放 API](https://maxaeo.cn/ai-visibility-api/?utm_source=npm&utm_medium=sdk-cn) 的国内版 Node.js / TypeScript 客户端。用代码向**豆包（网页和 App）、DeepSeek、腾讯元宝、Kimi、千问、文心一言、智谱清言、讯飞星火、秘塔 AI 搜索、小红书点点**提问，拿回**网页端、App 里的真实回答**原文、引用来源、AI 搜了哪些词、分享链接，以及豆包 App 回答里的商品卡（JSON）。
+`maxaeo-cn` 是 [MaxAEO 开放 API](https://maxaeo.cn/ai-visibility-api/?utm_source=npm&utm_medium=sdk-cn) 的国内版 Node.js / TypeScript 客户端。用代码向**豆包、腾讯元宝、千问（网页和 App）、DeepSeek、Kimi、文心一言、智谱清言、讯飞星火、秘塔 AI 搜索、小红书点点**提问，拿回**网页端、App 里的真实回答**原文、引用来源、AI 搜了哪些词、分享链接，以及豆包 App 回答里的商品卡（JSON）。
 
 - **网页端真实采集，不是调官方模型 API**：返回的是用户在豆包、DeepSeek 网页里看到的回答和引用来源。官方模型 API 默认不联网搜索、不带引用来源，和用户在网页里实际看到的回答对不上。
 - **按次计费，没有订阅**：新账号送 **100 点**；¥100 = 1,000 点，豆包、DeepSeek、元宝每次 3 点。失败和取消的任务不扣点。
@@ -61,9 +61,9 @@ for (const t of tasks) {
 
 报错分类型：`AuthenticationError`（1030，Key 不对）、`InsufficientCreditsError`（1023，点数不够，去 https://maxaeo.cn/developers/pricing 充值）、`RateLimitError`（1024/1025）、`PlatformUnavailableError`（1029）、`TaskNotFoundError`（1031），都继承 `MaxAEOError`，`.ret` 是错误码，`.messageZh` 是中文说明。
 
-## 豆包 App：拿商品卡
+## 豆包 App、元宝 App、千问 App：拿商品卡
 
-平台 ID `doubao_app` 是在手机上的豆包 App 里真实提问（P2 每次 5 点），回答里常带商品卡（价格、店铺、购买链接）等卡片。
+平台 ID `doubao_app`（豆包 App）、`yuanbao_app`（元宝 App）、`qianwen_app`（千问 App）是在手机上的 App 里真实提问，P2 都是每次 5 点。问购物类问题时，回答里常带商品卡（价格、店铺、购买链接），三个 App 的取法一样，把平台 ID 换掉就行：
 
 ```js
 const task = await client.ask("doubao_app", "300元以内的机械键盘推荐");
@@ -75,7 +75,7 @@ console.log(MaxAEO.answerText(task, { cards: "inline" })); // 卡片位写成「
 - `MaxAEO.products(task)`：商品卡拍平成数组，每项 `title`、`price`、`shop`（店铺名）、`url`、`image_url`、`description`、`anchor`、`position`。**`position` 是这张卡的占位符在正文里排第几个卡片位（从 1 起，所有类型的卡片一起数）**，正文里找不到占位符时为 `null`。
 - `MaxAEO.answerText(task, { cards: "strip" })`：正文。`strip`（默认）去掉占位符；`keep` 原样；`inline` 换成可读文字（商品 `[商品：名称 ¥价格]`，其他 `[视频：标题]`、`[图片]` 等）。`task.answer` 仍是原文。
 - `mentions()` 会把商品卡标题和店铺名也算进去：多一个字段 `cards`（含这个名字的商品卡标题）；只出现在商品卡里的品牌也算「提到」，排名按卡片插在正文里的位置算。只想看正文传 `{ includeCards: false }`，结果和以前一样。
-- 豆包 App 的回答可能没有引用来源（`sources()` 为空），这是正常的。`image_url` 可能带签名，过一段时间会失效，要长期留存请自己下载。
+- 引用来源看平台和问题：元宝 App 的来源在 `sources()` 里，正文用 `[citation:3]` 这样的角标对应；千问 App 的购物类回答以商品卡为主，`sources()` 一般为空；豆包 App 有时也会为空。这都是正常的。`image_url` 可能带签名，过一段时间会失效，要长期留存请自己下载。
 
 ## 命令行
 
@@ -88,7 +88,7 @@ npx maxaeo-cn get task_xxxxxxxx --json
 
 ## 平台 ID
 
-`doubao`（豆包网页）、`doubao_app`（豆包 App，带商品卡，P2 每次 5 点）、`deepseek`、`yuanbao`（腾讯元宝）、`kimi`、`qianwen`（千问）、`wenxin`（文心一言）、`zhipu`（智谱清言）、`xunfei`（讯飞星火）、`metaso`（秘塔 AI 搜索）、`xiaohongshu`（小红书点点）。海外平台（`chatgpt`、`perplexity`、`gemini`、`google-ai-mode` 等）同一个 Key 也能用。实时列表和单价用 `client.platforms()` 查。
+`doubao`（豆包网页）、`doubao_app`（豆包 App，P2 每次 5 点）、`yuanbao_app`（元宝 App，P2 每次 5 点）、`qianwen_app`（千问 App，P2 每次 5 点）、`deepseek`、`yuanbao`（腾讯元宝）、`kimi`、`qianwen`（千问）、`wenxin`（文心一言）、`zhipu`（智谱清言）、`xunfei`（讯飞星火）、`metaso`（秘塔 AI 搜索）、`xiaohongshu`（小红书点点）。海外平台（`chatgpt`、`perplexity`、`gemini`、`google-ai-mode` 等）同一个 Key 也能用。实时列表和单价用 `client.platforms()` 查。
 
 ## 链接
 

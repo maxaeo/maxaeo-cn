@@ -20,7 +20,7 @@ from maxaeo import (  # noqa: F401
     TaskNotFoundError,
 )
 
-__version__ = "0.3.2"
+__version__ = "0.3.3"
 
 SIGNUP = "新账号送 100 点：https://maxaeo.cn/developers/?utm_source=pypi&utm_medium=sdk-cn"
 
